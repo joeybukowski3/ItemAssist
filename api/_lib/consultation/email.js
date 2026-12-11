@@ -65,6 +65,26 @@ const REQUEST_PROFILES = {
     textBanner: "GENERAL QUESTION - website message.",
     summary: "The sender sent a general question through the website.",
     nextStep: "Reply directly to the sender."
+  },
+  multi_item_age: {
+    leadType: "multi_item_age_request",
+    idPrefix: "MA",
+    subjectLabel: "New Multi-Item Age Verification Request",
+    badge: "Age verification, up to 10 items &middot; services page",
+    heading: "New Item Assist multi-item age verification request",
+    textBanner: "MULTI-ITEM AGE VERIFICATION REQUEST - up to 10 items at the $75 introductory rate.",
+    summary: "The sender asked for age verification on up to 10 items at the $75 introductory rate. Nothing has been paid: this rate is arranged by email.",
+    nextStep: "Reply to collect the item list (model and serial for each) and send payment instructions."
+  },
+  professional_quote: {
+    leadType: "professional_quote_request",
+    idPrefix: "PQ",
+    subjectLabel: "New Professional Quote Request",
+    badge: "Professional quote request &middot; services page",
+    heading: "New Item Assist professional quote request",
+    textBanner: "PROFESSIONAL QUOTE REQUEST - 10 or more items, specialty items or a custom analysis.",
+    summary: "The sender asked for a quote for professional work (10 or more items, specialty items or a custom pricing analysis). Nothing has been quoted or agreed.",
+    nextStep: "Reply to confirm the item list, scope and turnaround, then send a quote."
   }
 };
 

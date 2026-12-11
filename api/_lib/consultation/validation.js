@@ -12,11 +12,13 @@ const REASONS = {
   exploring: "Exploring options",
   human_research: "Human-reviewed research request",
   paid_access: "Additional or paid access inquiry",
-  general_question: "General question"
+  general_question: "General question",
+  multi_item_age: "Age verification, up to 10 items",
+  professional_quote: "Professional quote request"
 };
 
-/** Request types on the AI research site, where the description is optional. The older types still need one. */
-const DESCRIPTION_OPTIONAL_REASONS = ["human_research", "paid_access", "general_question"];
+/** Request types on the AI research site and the services pages, where the description is optional. The older types still need one. */
+const DESCRIPTION_OPTIONAL_REASONS = ["human_research", "paid_access", "general_question", "multi_item_age", "professional_quote"];
 
 const ITEM_COUNT_BANDS = {
   "1-10": "1–10 items",

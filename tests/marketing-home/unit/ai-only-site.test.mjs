@@ -10,19 +10,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 const exists = (file) => fs.existsSync(path.join(ROOT, file));
 
+// The AI research pages, whose copy stays free of commercial wording. The services pages (SERVICE_PAGES) are the paid offering.
 const PUBLIC_PAGES = ["index.html", "privacy.html", "404.html"];
-const RETIRED_ROUTES = ["about", "services", "report", "request-age-verification", "what-does-lkq-mean-contents-claims", "discontinued-av-receiver-replacement-research", "replacement-finder"];
+const SERVICE_PAGES = ["services.html", "quote.html", "thank-you.html"];
+const RETIRED_ROUTES = ["about", "report", "request-age-verification", "what-does-lkq-mean-contents-claims", "discontinued-av-receiver-replacement-research", "replacement-finder"];
 // Wording that belongs to the commercial offering, not the AI research tool.
 const COMMERCIAL = /insur|adjuster|claim|policyholder|\bLKQ\b|contents (?:pricing|research|inventory)|per[- ]claim|starting at|outsourc|sample report|\bRCV\b|\bACV\b|replacement cost value|actual cash value|free consultation/i;
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ");
 
-test("only the research homepage, the privacy policy and the 404 page are public HTML pages", () => {
+test("the public HTML pages are the research homepage, the privacy policy, the 404 page and the services, quote and thank-you pages", () => {
   const pages = fs.readdirSync(ROOT).filter((name) => name.endsWith(".html")).sort();
-  assert.deepEqual(pages, ["404.html", "index.html", "privacy.html"]);
+  assert.deepEqual(pages, ["404.html", "index.html", "privacy.html", "quote.html", "services.html", "thank-you.html"]);
 });
 
 test("the retired commercial pages, their scripts, images and PDFs are not deployed", () => {
-  for (const file of ["about.html", "services.html", "report.html", "request-age-verification.html", "request-age-verification.js", "what-does-lkq-mean-contents-claims.html", "discontinued-av-receiver-replacement-research.html", "replacement-finder.html", "script.js", "assets/og-image.png", "assets/report-preview.png", "screenshot1.jpg", "screenshot2.jpg", "screenshot3.jpg"]) {
+  for (const file of ["about.html", "report.html", "request-age-verification.html", "request-age-verification.js", "what-does-lkq-mean-contents-claims.html", "discontinued-av-receiver-replacement-research.html", "replacement-finder.html", "script.js", "assets/og-image.png", "assets/report-preview.png", "screenshot1.jpg", "screenshot2.jpg", "screenshot3.jpg"]) {
     assert.equal(exists(file), false, `${file} must not be deployed`);
   }
   const deployed = [];
@@ -53,7 +55,7 @@ test("every retired route, with and without .html, redirects temporarily to the 
 
 test("the sitemap lists only pages that exist and are public, and robots.txt leaves retired URLs crawlable so their redirects are seen", () => {
   const urls = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(urls, ["https://itemassist.com/", "https://itemassist.com/privacy"]);
+  assert.deepEqual(urls, ["https://itemassist.com/", "https://itemassist.com/services", "https://itemassist.com/quote", "https://itemassist.com/privacy"]);
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/itemassist\.com\/sitemap\.xml$/m);
   assert.equal(/^\s*Disallow:/im.test(read("robots.txt")), false);
 });
@@ -87,7 +89,7 @@ test("the homepage metadata presents the research workspace", () => {
 test("no public page links to a retired route, and no script names one as a destination", () => {
   const routes = RETIRED_ROUTES.join("|");
   const link = new RegExp(`(?:href|action)=["'](?:https://itemassist\\.com)?/(?:${routes})(?:\\.html)?(?:[#?][^"']*)?["']`, "i");
-  for (const page of PUBLIC_PAGES) assert.doesNotMatch(read(page), link, page);
+  for (const page of [...PUBLIC_PAGES, ...SERVICE_PAGES]) assert.doesNotMatch(read(page), link, page);
   // A quoted route on its own ("/report"). The proxy paths ("/api/replacement-finder") do not match because "api" precedes the slash.
   const destination = new RegExp(`["'\`](?:https://itemassist\\.com)?/(?:${routes})(?:\\.html)?(?:[#?][^"'\`]*)?["'\`]`);
   for (const file of ["consultation.js", "replacement-finder.js", ...fs.readdirSync(path.join(ROOT, "assets/js")).map((name) => `assets/js/${name}`)]) {
@@ -96,7 +98,7 @@ test("no public page links to a retired route, and no script names one as a dest
 });
 
 test("every local link, script, stylesheet and image of the public pages resolves to a deployed file or an in-page anchor", () => {
-  for (const page of PUBLIC_PAGES) {
+  for (const page of [...PUBLIC_PAGES, ...SERVICE_PAGES]) {
     const html = read(page);
     const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
     for (const match of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

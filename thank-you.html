@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // Google Analytics loads for real visitors only: automated browsers (navigator.webdriver) never request it.
+    if (!navigator.webdriver) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-7HWGRFJSFY");
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-7HWGRFJSFY";
+      document.head.appendChild(gaScript);
+    }
+  </script>
+  <title>Thank You | Item Assist</title>
+  <meta name="description" content="Thank you for your Item Assist order. Here is what happens next.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://itemassist.com/thank-you">
+  <link rel="icon" type="image/svg+xml" href="assets/itemassist-logo.svg">
+  <meta property="og:title" content="Thank You | Item Assist">
+  <meta property="og:description" content="Thank you for your Item Assist order. Here is what happens next.">
+  <meta property="og:url" content="https://itemassist.com/thank-you">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://itemassist.com/assets/og-research.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thank You | Item Assist">
+  <meta name="twitter:description" content="Thank you for your Item Assist order. Here is what happens next.">
+  <meta name="twitter:image" content="https://itemassist.com/assets/og-research.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="replacement-finder.css">
+  <link rel="stylesheet" href="assets/css/rf-contact.css">
+  <link rel="stylesheet" href="assets/css/services.css">
+</head>
+<body class="svc-page" data-ia-page="thank-you">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="rf-bar">
+    <a href="https://itemassist.com/" class="logo header-logo" aria-label="Item Assist home">
+      <img src="assets/itemassist-logo-header.svg" alt="Item Assist" class="site-logo-img header-logo-img" width="190" height="44">
+    </a>
+    <nav class="rf-bar-label" aria-label="Site"><a href="/services">Services</a></nav>
+  </header>
+
+  <main id="main" class="svc-main svc-narrow">
+    <div class="svc-head-text">
+      <p class="svc-eyebrow">Item Assist &middot; order received</p>
+      <h1>Thank you. Your payment went through.</h1>
+      <p hidden>Service: <strong id="ty-service"></strong></p>
+      <p>Stripe emails your receipt. One more step and we can start.</p>
+    </div>
+
+    <section class="svc-panel" aria-labelledby="ty-next">
+      <h2 id="ty-next">What happens next</h2>
+      <ol class="svc-steps">
+        <li>Email <a href="mailto:submissions@itemassist.com?subject=Item%20Assist%20order">submissions@itemassist.com</a> from the address on your receipt.</li>
+        <li>Include, for each item: the brand, model number, serial number and a clear photo of the rating label.</li>
+        <li>We reply within 24&ndash;48 hours of receiving those details. If we need anything else, we&rsquo;ll ask by email.</li>
+      </ol>
+    </section>
+
+    <p class="svc-fine">Questions about your order? Reply to your receipt or email us. Not a manufacturer certification or a legal appraisal.</p>
+  </main>
+
+  <footer class="rf-foot">
+    <span>&copy; 2026 Item Assist. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="/services">Services</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="mailto:submissions@itemassist.com">submissions@itemassist.com</a>
+    </nav>
+  </footer>
+
+  <script src="assets/js/ia-services.js"></script>
+</body>
+</html>

@@ -4,8 +4,6 @@
   "redirects": [
     { "source": "/about", "destination": "/", "permanent": false },
     { "source": "/about.html", "destination": "/", "permanent": false },
-    { "source": "/services", "destination": "/", "permanent": false },
-    { "source": "/services.html", "destination": "/", "permanent": false },
     { "source": "/report", "destination": "/", "permanent": false },
     { "source": "/report.html", "destination": "/", "permanent": false },
     { "source": "/request-age-verification", "destination": "/", "permanent": false },
