@@ -1,0 +1,62 @@
+/* Services, quote and thank-you pages (approved design board 4: dark navy band, amber "Best value", teal accents). */
+.svc-page { margin: 0; background: #0b1326; color: #dae2fd; font-family: "Sora", "Inter", system-ui, sans-serif; }
+.svc-page .rf-bar-label { gap: 0.5rem; }
+.svc-main { max-width: 1280px; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.75rem; }
+.svc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; }
+.svc-head-text { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.svc-eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.125rem; text-transform: uppercase; color: #44e5c2; margin: 0; }
+.svc-head h1 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 800; letter-spacing: -0.03rem; color: #fff; line-height: 1.2; }
+.svc-head p { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: #bacac3; }
+.svc-pill { background: rgba(255, 194, 120, 0.14); border: 1px solid rgba(255, 194, 120, 0.45); color: #ffc278; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06rem; text-transform: uppercase; padding: 0.5rem 0.875rem; border-radius: 99px; white-space: nowrap; }
+.svc-context { margin: 0; padding: 0.875rem 1.125rem; border-radius: 12px; background: rgba(68, 229, 194, 0.08); border: 1px solid rgba(68, 229, 194, 0.35); color: #dae2fd; font-size: 0.875rem; line-height: 1.5; }
+.svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.125rem; align-items: stretch; }
+.svc-card { background: #131b2e; border: 1px solid #2a3550; border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
+.svc-card--best { background: linear-gradient(180deg, rgba(255, 194, 120, 0.12), #131b2e 55%); border: 2px solid #f6a94a; }
+.svc-card.is-selected { box-shadow: 0 0 0 3px #44e5c2; }
+.svc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.svc-card h2 { margin: 0; font-size: 1.125rem; font-weight: 800; color: #fff; }
+.svc-badge { background: #ffc278; color: #1a0f02; font-size: 0.6875rem; font-weight: 800; padding: 0.25rem 0.5625rem; border-radius: 99px; white-space: nowrap; }
+.svc-price { display: flex; align-items: baseline; gap: 0.375rem; }
+.svc-price strong { font-size: 2.25rem; font-weight: 800; color: #fff; }
+.svc-price span { font-size: 0.8125rem; color: #bacac3; }
+.svc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #dae2fd; flex: 1 1 auto; }
+.svc-list li { display: flex; gap: 0.5rem; }
+.svc-list li::before { content: "\2713"; color: #44e5c2; font-weight: 800; }
+.svc-cta { display: flex; flex-direction: column; gap: 0.5rem; }
+.svc-pay { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+.svc-pay:hover { border-color: #44e5c2; color: #fff; }
+.svc-pay--primary { background: linear-gradient(135deg, #ffc278, #f97316); border: 0; color: #1a0f02; font-weight: 800; }
+.svc-pay--primary:hover { color: #1a0f02; filter: brightness(1.05); }
+.svc-pay[hidden], .svc-soon[hidden], .svc-context[hidden] { display: none; }
+.svc-soon { margin: 0; font-size: 0.75rem; line-height: 1.5; color: #94a3b8; text-align: center; }
+.svc-soon a, .svc-alt, .svc-fine a { color: #44e5c2; font-weight: 700; }
+.svc-alt { font-size: 0.8125rem; text-align: center; text-decoration: none; }
+.svc-pro { background: #131b2e; border: 1px solid #2a3550; border-radius: 18px; padding: 1.5rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.svc-pro-text { display: flex; flex-direction: column; gap: 0.375rem; flex: 1 1 28rem; min-width: 0; }
+.svc-pro-eyebrow { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.07rem; text-transform: uppercase; color: #44e5c2; }
+.svc-pro h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #fff; }
+.svc-pro p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #bacac3; }
+.svc-pro-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem; border-radius: 12px; background: #44e5c2; color: #00382d; font-size: 0.9375rem; font-weight: 800; text-decoration: none; }
+.svc-pro-btn:hover { color: #00382d; filter: brightness(1.05); }
+.svc-fine { margin: 0; font-size: 0.75rem; line-height: 1.6; color: #94a3b8; }
+.svc-page :focus-visible { outline: 3px solid #44e5c2; outline-offset: 2px; }
+
+/* Quote and thank-you: the dark band holds the shared light form card. */
+.svc-narrow { max-width: 760px; }
+.svc-panel { background: #fff; color: #0d0d0d; border-radius: 18px; padding: clamp(1.25rem, 3vw, 2rem); }
+.svc-panel .rf-contact-form { max-width: none; }
+.svc-steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.9375rem; line-height: 1.6; color: #333; }
+.svc-panel h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.svc-panel a { color: #0a6f5e; font-weight: 700; }
+.svc-page .rf-foot { background: #0b1326; color: #94a3b8; border-top-color: #2a3550; }
+.svc-page .rf-foot a { color: #44e5c2; }
+
+@media (max-width: 1080px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-pro-btn { width: 100%; }
+  .svc-page .rf-bar-label a { padding: 0 0.5rem; }
+  .svc-page .rf-bar-label .svc-nav-wide { display: none; }
+}
+.svc-page .rf-foot nav { background: transparent; }
+.svc-panel .form-disclaimer { margin: 0.75rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: #555; }

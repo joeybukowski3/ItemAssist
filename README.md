@@ -11,7 +11,8 @@ Static site for ItemAssist.
 - `index.html` is the research workspace homepage (assistant, Product Intelligence panel, contact form).
 - `styles.css` holds the shared design tokens; `replacement-finder.css`, `assets/css/rf-*.css` style the workspace and the contact section.
 - `replacement-finder.js` and `assets/js/rf-*.js` are the workspace; `consultation.js` is the contact form.
-- `privacy.html` and `404.html` are the only other public pages.
+- `privacy.html` and `404.html` are the other research-site pages.
+- `services.html` (services and introductory pricing), `quote.html` (professional and 10-item request form) and `thank-you.html` (Stripe after-payment page, noindex) are the paid services pages. `assets/js/ia-services.js` holds one Stripe Payment Link constant per service (a pay button stays hidden while its constant is empty) and reads only the documented handoff parameters from decodemyitem.com.
 - `Stitch-Export/` contains the raw Google Stitch reference export and prototype code.
 
 ## Local Preview

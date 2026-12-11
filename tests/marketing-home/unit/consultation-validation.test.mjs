@@ -18,20 +18,22 @@ test("a minimal valid body has no errors and trims every field", () => {
   assert.equal(fields.description, "A short note.");
 });
 
-test("the request types are the three earlier ones plus the research site's human-review, access and general-question types", () => {
+test("the request types are the three earlier ones, the research site's human-review, access and general-question types and the services pages' two request types", () => {
   assert.deepEqual(v.REASONS, {
     consultation: "Free consultation",
     research_request: "Research request / assignment",
     exploring: "Exploring options",
     human_research: "Human-reviewed research request",
     paid_access: "Additional or paid access inquiry",
-    general_question: "General question"
+    general_question: "General question",
+    multi_item_age: "Age verification, up to 10 items",
+    professional_quote: "Professional quote request"
   });
   assert.deepEqual(Object.keys(v.validateConsultation({ ...base, reason: "", description: "" }).errors).sort(), ["description", "reason"]);
 });
 
 test("the description is optional for the research site's request types and still required for the earlier ones", () => {
-  assert.deepEqual(v.DESCRIPTION_OPTIONAL_REASONS, ["human_research", "paid_access", "general_question"]);
+  assert.deepEqual(v.DESCRIPTION_OPTIONAL_REASONS, ["human_research", "paid_access", "general_question", "multi_item_age", "professional_quote"]);
   for (const reason of v.DESCRIPTION_OPTIONAL_REASONS) {
     const { errors, fields } = v.validateConsultation({ ...base, reason, description: "  " });
     assert.deepEqual(errors, {}, reason);

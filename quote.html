@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // Google Analytics loads for real visitors only: automated browsers (navigator.webdriver) never request it.
+    if (!navigator.webdriver) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-7HWGRFJSFY");
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-7HWGRFJSFY";
+      document.head.appendChild(gaScript);
+    }
+  </script>
+  <title>Request a Quote | Item Assist</title>
+  <meta name="description" content="Request Item Assist age verification for up to 10 items, or a quote for 10 or more items, specialty pieces or a custom pricing analysis.">
+  <link rel="canonical" href="https://itemassist.com/quote">
+  <link rel="icon" type="image/svg+xml" href="assets/itemassist-logo.svg">
+  <meta property="og:title" content="Request a Quote | Item Assist">
+  <meta property="og:description" content="Request Item Assist age verification for up to 10 items, or a quote for 10 or more items, specialty pieces or a custom pricing analysis.">
+  <meta property="og:url" content="https://itemassist.com/quote">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://itemassist.com/assets/og-research.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Request a Quote | Item Assist">
+  <meta name="twitter:description" content="Request Item Assist age verification for up to 10 items, or a quote for 10 or more items, specialty pieces or a custom pricing analysis.">
+  <meta name="twitter:image" content="https://itemassist.com/assets/og-research.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="replacement-finder.css">
+  <link rel="stylesheet" href="assets/css/rf-contact.css">
+  <link rel="stylesheet" href="assets/css/services.css">
+</head>
+<body class="svc-page" data-ia-page="quote">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="rf-bar">
+    <a href="https://itemassist.com/" class="logo header-logo" aria-label="Item Assist home">
+      <img src="assets/itemassist-logo-header.svg" alt="Item Assist" class="site-logo-img header-logo-img" width="190" height="44">
+    </a>
+    <nav class="rf-bar-label" aria-label="Site"><a href="/services">Services</a></nav>
+  </header>
+
+  <main id="main" class="svc-main svc-narrow">
+    <div class="svc-head-text">
+      <p class="svc-eyebrow">Item Assist &middot; request form</p>
+      <h1 id="consultation-heading" tabindex="-1">Request a quote</h1>
+      <p>For 10 or more items, specialty pieces or a custom pricing analysis, or age verification on up to 10 items for $75. We reply by email with the scope and price; nothing is charged here.</p>
+    </div>
+
+    <div class="svc-panel rf-contact-form">
+      <form id="consultation-form" novalidate aria-describedby="consult-privacy">
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="consult-website">Website</label>
+              <input type="text" id="consult-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consult-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="consult-name" name="name" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="consult-name-error">
+                <p class="field-error" id="consult-name-error" hidden></p>
+              </div>
+              <div class="form-group">
+                <label for="consult-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="consult-email" name="email" autocomplete="email" maxlength="254" required aria-required="true" aria-describedby="consult-email-error">
+                <p class="field-error" id="consult-email-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="consult-reason">What you need <span class="req" aria-hidden="true">*</span></label>
+              <select id="consult-reason" name="reason" required aria-required="true" aria-describedby="consult-reason-error">
+                <option value="professional_quote">Professional quote (10 or more items, specialty or custom analysis)</option>
+                <option value="multi_item_age">Age verification, up to 10 items ($75)</option>
+              </select>
+              <p class="field-error" id="consult-reason-error" hidden></p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consult-company">Company <span class="form-opt">(optional)</span></label>
+                <input type="text" id="consult-company" name="company" autocomplete="organization" maxlength="120" aria-describedby="consult-company-error">
+                <p class="field-error" id="consult-company-error" hidden></p>
+              </div>
+              <div class="form-group">
+                <label for="consult-phone">Phone <span class="form-opt">(optional)</span></label>
+                <input type="tel" id="consult-phone" name="phone" autocomplete="tel" maxlength="40" aria-describedby="consult-phone-error">
+                <p class="field-error" id="consult-phone-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="consult-count">Approximate item count <span class="form-opt">(optional)</span></label>
+              <select id="consult-count" name="item_count" aria-describedby="consult-count-error">
+                <option value="">Choose one&hellip;</option>
+                <option value="1-10">1&ndash;10 items</option>
+                <option value="11-50">11&ndash;50 items</option>
+                <option value="51-150">51&ndash;150 items</option>
+                <option value="150+">More than 150 items</option>
+                <option value="not_sure">Not sure yet</option>
+              </select>
+              <p class="field-error" id="consult-count-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="consult-description">Details <span class="form-opt">(optional)</span></label>
+              <textarea id="consult-description" name="description" rows="3" maxlength="1000" placeholder="Item types, brands and models, and what the work is for." aria-describedby="consult-description-help consult-description-error"></textarea>
+              <p class="form-help" id="consult-description-help">Please leave out serial numbers, payment details and other sensitive personal information here; we&rsquo;ll ask for what we need by email.</p>
+              <p class="field-error" id="consult-description-error" hidden></p>
+            </div>
+
+            <div class="form-turnstile" id="consult-turnstile" data-turnstile-container></div>
+            <button type="submit" class="form-submit">Request a quote &rarr;</button>
+            <div class="form-status" id="consult-status" role="status" aria-live="polite"></div>
+            <p class="form-disclaimer" id="consult-privacy">We use these details only to respond to your message, and we don&rsquo;t sell them. See the <a href="/privacy">Privacy Policy</a>.</p>
+          </form>
+      <div class="consult-success" id="consult-success" role="status" tabindex="-1" hidden>
+          <span class="consult-success-icon" aria-hidden="true">&check;</span>
+          <h3>Thanks &mdash; your message was received.</h3>
+          <p>We&rsquo;ll reply by email. We&rsquo;ll confirm the scope and price before any work starts. If something is time-sensitive, email <a href="mailto:submissions@itemassist.com">submissions@itemassist.com</a>.</p>
+        </div>
+    </div>
+  </main>
+
+  <footer class="rf-foot">
+    <span>&copy; 2026 Item Assist. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="/services">Services</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="mailto:submissions@itemassist.com">submissions@itemassist.com</a>
+    </nav>
+  </footer>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="assets/js/ia-services.js"></script>
+  <script src="consultation.js" defer></script>
+</body>
+</html>

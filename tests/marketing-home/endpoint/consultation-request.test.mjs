@@ -162,7 +162,9 @@ test("the three request types never share a subject label, tag or banner", async
 const RESEARCH_SITE_TYPES = [
   { reason: "human_research", prefix: "HR", subject: /^New Human-Reviewed Research Request HR-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "human_research_request", banner: /^HUMAN-REVIEWED RESEARCH REQUEST - /, type: "Human-reviewed research request" },
   { reason: "paid_access", prefix: "PA", subject: /^New Additional \/ Paid Access Inquiry PA-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "paid_access_inquiry", banner: /^ADDITIONAL \/ PAID ACCESS INQUIRY - /, type: "Additional or paid access inquiry" },
-  { reason: "general_question", prefix: "GQ", subject: /^New General Question GQ-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "general_question", banner: /^GENERAL QUESTION - /, type: "General question" }
+  { reason: "general_question", prefix: "GQ", subject: /^New General Question GQ-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "general_question", banner: /^GENERAL QUESTION - /, type: "General question" },
+  { reason: "multi_item_age", prefix: "MA", subject: /^New Multi-Item Age Verification Request MA-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "multi_item_age_request", banner: /^MULTI-ITEM AGE VERIFICATION REQUEST - /, type: "Age verification, up to 10 items" },
+  { reason: "professional_quote", prefix: "PQ", subject: /^New Professional Quote Request PQ-20261103-[0-9A-F]{8} — ItemAssist$/, tag: "professional_quote_request", banner: /^PROFESSIONAL QUOTE REQUEST - /, type: "Professional quote request" }
 ];
 
 for (const expected of RESEARCH_SITE_TYPES) {
@@ -184,9 +186,9 @@ for (const expected of RESEARCH_SITE_TYPES) {
   });
 }
 
-test("the six request types never share a subject label, tag or banner", async () => {
+test("the eight request types never share a subject label, tag or banner", async () => {
   const seen = new Set();
-  for (const reason of ["consultation", "research_request", "exploring", "human_research", "paid_access", "general_question"]) {
+  for (const reason of ["consultation", "research_request", "exploring", "human_research", "paid_access", "general_question", "multi_item_age", "professional_quote"]) {
     const { handler, resend } = build();
     await post(handler, validConsultationBody({ reason }));
     const [mail] = resend.sent;
@@ -194,7 +196,7 @@ test("the six request types never share a subject label, tag or banner", async (
     seen.add(mail.tags[0].value);
     seen.add(mail.text.split("\n")[0]);
   }
-  assert.equal(seen.size, 18);
+  assert.equal(seen.size, 24);
 });
 
 test("the paid-access notification says paid access is not self-serve and nothing was quoted", async () => {
@@ -205,7 +207,7 @@ test("the paid-access notification says paid access is not self-serve and nothin
 });
 
 test("on the research site only name, email and the reason for the inquiry are required: no description, company, phone or item count", async () => {
-  for (const reason of ["human_research", "paid_access", "general_question"]) {
+  for (const reason of ["human_research", "paid_access", "general_question", "multi_item_age", "professional_quote"]) {
     const { handler, resend } = build();
     const res = await post(handler, { name: "Jane Smith", email: "jane@example.com", reason, submission_id: "sub_" + reason.padEnd(20, "x"), website: "", turnstileToken: "valid-token" });
     assert.equal(res.statusCode, 200, reason);
